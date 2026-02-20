@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>読み込み中...</title>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; margin: 0; }
+    .loader { border: 4px solid #f3f3f3; border-top: 4px solid #06C755; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="loader"></div>
+  <script>
+    // ★設定1：LINE Developersで発行されたLIFF ID
+    const LIFF_ID = "2009167879-EHuQF3jV";
+    
+    // ★設定2：ステップ1で控えたGASのWebアプリURLを貼り付けます
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwpMPtN1P0Ilvg5CErqdb55pP4AU9PrLO4LQa76ZCyIvXDr0ta40-R90r-LiRUTzmnOYA/exec";
+
+    liff.init({ liffId: LIFF_ID })
+      .then(() => {
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+        liff.getProfile().then(profile => {
+          // IDを取得したら、GASのURLにIDをくっつけて一瞬で転送する
+          const userId = profile.userId;
+          window.location.replace(GAS_URL + "?uid=" + userId);
+        }).catch(err => {
+          console.error(err);
+          window.location.replace(GAS_URL);
+        });
+      })
+      .catch((err) => {
+        console.error(err);
+        window.location.replace(GAS_URL);
+      });
+  </script>
+</body>
+</html>
